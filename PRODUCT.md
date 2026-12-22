@@ -8,27 +8,23 @@ web
 
 ## Users
 
-Assumption from the current site: prospective and returning dental patients who want to understand the clinic's services, meet its team, and request an appointment.
+Prospective and returning dental patients in Feira de Santana (BA) looking to understand clinical services, review registered practitioners, locate the clinic on an illustrative map, and reach the clinic via phone, WhatsApp, or email.
 
 ## Product Purpose
 
-The DenteClean website presents the clinic and its dental services, answers common questions, and gives visitors ways to request an appointment or contact the clinic.
+The DenteClean website template presents a configurable Brazilian dental clinic with regionalized copy (Feira de Santana — BA), CFO/CRO-BA/LGPD-conscious wording, an interactive illustrative location map, accessible service and legal dialogs, and a demo contact form with WhatsApp handoff.
 
 ## Positioning
 
-The existing site presents DenteClean as a premium dental clinic pairing modern dental care with a welcoming, comfort-focused patient experience. This is the site's stated positioning, not independently verified.
+A calm, realistic, transparent neighborhood clinic pairing careful clinical standards with plain language and accessible design. All clinic names, addresses, CRO-BA registrations, team profiles, and contact details are fictional demo content to be replaced in `site.config.json`.
 
 ## Capabilities and Constraints
 
-The static HTML, CSS, and JavaScript site includes section navigation, a responsive menu, service and booking dialogs, a contact form with validation and confirmation feedback, and a WhatsApp contact link. Preserve the current Portuguese content, locally stored imagery, and working interactions when changing the presentation.
-
-## Evidence on Hand
-
-The repository contains the current page copy, local clinic, treatment, and team imagery, and a Stitch homepage export at `/tmp/stitch-denteclean-preview/denteclean-stitch-desktop.html`. Existing patient counts, ratings, testimonials, credentials, treatment claims, and contact details are supplied site content and have not been independently verified.
+Static HTML, CSS, and vanilla JavaScript with zero runtime dependencies. Includes semantic anchor navigation, responsive mobile drawer, native `<dialog>` modals with `closedby="any"` fallback, interactive SVG location map (zoom controls, clickable landmarks, address copy), accessible form validation synchronized with `aria-invalid` and `aria-describedby`, and non-overlapping toast feedback positioned above the WhatsApp floating action button.
 
 ## Product Principles
 
-- Make services, clinic information, and appointment actions easy to find.
-- Preserve the content and behavior already present in the site.
-- Keep the experience readable and usable on desktop and mobile.
-- Do not present supplied claims as independently verified.
+- Keep clinical claims ethical, factual, and compliant with Brazilian dental advertising rules (CFO/CRO) and CDC transparency.
+- Prefer authentic, unbranded documentary photography over overly glossy studio/AI renders.
+- Deliver full readable content in HTML immediately without blocking on client-side fetches.
+- Ensure keyboard accessibility, visible focus states, WCAG AA contrast (including non-text UI boundaries), and `prefers-reduced-motion` support across desktop, tablet, and mobile.

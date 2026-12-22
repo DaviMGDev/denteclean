@@ -1,7 +1,14 @@
 {
   "name": "denteclean-template",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
-  "engines": {"node": ">=18"},
-  "scripts": {"preview": "node scripts/serve.js", "build": "node scripts/build.js", "setup": "node scripts/setup.js"}
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "preview": "node scripts/serve.js",
+    "build": "node scripts/build.js",
+    "setup": "node scripts/setup.js",
+    "test": "node --test scripts/validate.test.js"
+  }
 }

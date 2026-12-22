@@ -2,43 +2,40 @@
 
 [English](README.md)
 
-Site institucional estático e configurável, feito com HTML, CSS e JavaScript puro. Textos da clínica, contatos, imagens e informações de acessibilidade ficam em `site.config.json`; o HTML e o JavaScript fornecem a estrutura reutilizável e o comportamento.
+Site institucional estático e configurável para clínicas odontológicas, construído com HTML, CSS e JavaScript puro — sem dependências de runtime. O conteúdo inicial modela uma clínica fictícia em **Feira de Santana, BA** (bairro Kalilândia), alinhado a boas práticas de ética e transparência (CFO/CRO-BA) e LGPD, com mapa ilustrativo interativo, modais nativos `<dialog>` acessíveis e formulário demonstrativo com encaminhamento para WhatsApp.
 
 [![Página inicial da DenteClean em largura desktop](screenshots/preview.webp)](screenshots/desktop-full.webp)
 
-## Pré-visualização
+## Pré-visualização e Testes
 
 Requer Node.js 18 ou superior. Neste diretório, execute:
 
 ```bash
 npm run preview
+npm test
 ```
 
-Acesse `http://127.0.0.1:4173`. O servidor local serve apenas para pré-visualização; o site é estático. Sirva por HTTP, porque a página carrega `site.config.json` com `fetch` — abrir `index.html` direto do sistema de arquivos não renderiza o conteúdo configurado.
+Acesse `http://127.0.0.1:4173`. Servir por HTTP permite que `app.js` carregue `site.config.json` via `fetch`; além disso, todo o conteúdo padrão já vem renderizado no HTML para carregamento imediato e fallback sem JavaScript.
 
 Capturas de página inteira: [desktop (1440 px)](screenshots/desktop-full.webp), [tablet (768 px)](screenshots/tablet-full.webp) e [celular (390 px)](screenshots/mobile-full.webp).
 
 ## Personalização
 
-Edite `site.config.json` diretamente ou execute `npm run setup` para responder perguntas sobre nome da clínica, telefone exibido, telefone do link `tel:`, número do WhatsApp, e-mail, endereço e cidade. O assistente mantém o valor atual quando a resposta fica em branco e não altera o restante do config (horários, redes sociais, serviços, equipe, estatísticas, textos da página etc.).
+Edite `site.config.json` diretamente ou execute `npm run setup` para atualizar nome da clínica, telefone exibido, link `tel:`, WhatsApp, e-mail, endereço e cidade.
 
-`site.config.json.example` é uma cópia inicial. `clinic.name`, `clinic.phone`, `clinic.phoneLink`, `clinic.whatsapp`, `clinic.email`, `clinic.address` e `clinic.city` são obrigatórios; `clinic.hours`, `clinic.tagline` e `clinic.social` são opcionais.
+`site.config.json.example` é mantido idêntico a `site.config.json`. **Substitua todos os dados fictícios** (endereço, telefones, WhatsApp, e-mail, equipe, registros CRO-BA/EPAO e coordenadas do mapa) antes de publicar um site real.
 
-O config contém apenas conteúdo da clínica:
+Principais seções de `site.config.json`:
 
-- `copy` — textos estáticos da página, no formato texto original → substituição. As chaves são comparadas após remover espaços nas pontas e compactar espaços internos, e o literal "DenteClean" no texto renderizado é substituído por `clinic.name`.
-- `ui` — títulos e corpos de diálogos, mensagens do formulário e avisos.
-- `attributeText` — textos alternativos, placeholders, rótulos acessíveis, títulos e avisos, indexados pelo valor original do atributo. Os valores podem usar `{name}` e `{phone}`.
-- `attributes` — substituições por seletor para `alt`, `aria-label`, `placeholder`, `title` e `data-toast`. Os valores podem usar `{name}`, `{phone}`, `{whatsapp}` e `{email}`.
-- `images` — seletor → caminho local de imagem ou URL.
-- `clinic`, `clinic.social`, `links` — identidade e contato, destinos sociais e demais links. `links` mapeia seletores para URLs, com `links.whatsapp` como chave especial da ação de WhatsApp; `{whatsapp}` pode representar o número configurado.
-- `services`, `team` e `stats` — listas que podem ser adicionadas, removidas ou reordenadas. Serviços usam `title`, `description`, `image`, `alt`, `badges` e `dialog`; equipe usa `name`, `role`, `description`, `image` e `badges`; estatísticas usam `value` e `label`.
+- `clinic` — identidade, contatos, horários, `registration` (EPAO e Responsável Técnico CRO), `demoNotice` e redes sociais.
+- `clinic.location` — bairro, ponto de referência, estacionamento, coordenadas, link do Google Maps e `landmarks` interativos do mapa esquemático (`#localizacao`).
+- `services`, `team`, `stats` — listas dinâmicas renderizadas via APIs seguras do DOM.
+- `dialogs` — textos do diálogo de agendamento e modais legais (`privacy-dialog`, `terms-dialog`, `lgpd-dialog`, `a11y-dialog`).
+- `ui` — rótulos de botões, mensagens de validação, toasts e texto de confirmação do modo demonstração.
+- `images` e `attributes` — substituições por seletor validadas para corresponder a **exatamente 1** elemento do DOM (evitando sobrescritas acidentais).
+- `copy` e `attributeText` — mapas opcionais de substituição de textos/atributos (vazios por padrão).
 
-A estrutura e a aparência da página são definidas no HTML e CSS. Novos componentes estruturais exigem mudanças no código.
-
-O formulário de agendamento é apenas uma demonstração: valida os campos e exibe um retorno simulado, mas não envia dados. Para agendar de verdade, use os links de telefone ou WhatsApp.
-
-Valores inválidos são indicados na página, normalmente com o caminho do campo que precisa de correção. Formatos de e-mail, `phoneLink` e WhatsApp são verificados; imagens devem usar caminho local ou URL que não seja `javascript:` nem `data:`; destinos sociais e externos devem usar HTTP ou HTTPS. Links e diálogos de contato usam os dados configurados.
+O formulário de contato é apenas front-end: valida os campos de forma acessível (`aria-invalid`, `aria-describedby` e live region única), não envia nem armazena dados e gera um link pronto para envio real pelo WhatsApp.
 
 ## Build
 
@@ -46,26 +43,26 @@ Valores inválidos são indicados na página, normalmente com o caminho do campo
 npm run build
 ```
 
-O site estático completo é gerado em `dist/`. Sirva essa pasta com qualquer servidor estático, por exemplo `npm run preview -- dist`. A porta padrão é 4173; defina `PORT` para alterá-la.
+Valida `site.config.json` e gera o site estático em `dist/` (somente arquivos e imagens usados em produção). Sirva localmente com `npm run preview -- dist`. O arquivo `assets/logo.svg` permanece no repositório como exportação opcional da marca.
 
 ## Estrutura
 
 ```text
-index.html               Estrutura da página
-style.css                Estilos e layout responsivo
-app.js                   Interações e renderização do config
-site.config.json         Conteúdo da clínica
-site.config.json.example Exemplo de configuração
-scripts/                 Ferramentas de prévia, build e configuração
-assets/images/           Imagens do site
-design/design.md         Documentação do design system
-screenshots/             Capturas de página inteira e da hero
+index.html               HTML semântico, SEO, JSON-LD Dentist, mapa SVG e <dialog>
+style.css                Folha de estilos consolidada em camada única e tokens WCAG AA
+app.js                   Validação/renderização do config, mapa, dialog e form acessível
+site.config.json         Conteúdo da clínica (modelo fictício Feira de Santana, BA)
+site.config.json.example Cópia inicial do config (verificada nos testes)
+scripts/                 Servidor local, build validado, setup CLI e testes Node
+assets/images/           Fotografias WebP otimizadas e sem marcas d'água/logos
+assets/favicon.svg       Favicon do arco da marca
+assets/logo.svg          Exportação opcional da marca completa
+design/design.md         Documentação do design system (v1.1)
+screenshots/             Capturas desktop, tablet, mobile e hero
 PRODUCT.md               Contexto do produto
-README.pt-BR.md          README em português
+README.md                README em inglês
 LICENSE                  Licença MIT
 ```
-
-O repositório não possui suíte de testes automatizados. Para conferir o visual, pré-visualize em larguras desktop e mobile e verifique navegação, diálogos, links de contato e retorno do formulário.
 
 ## Licença
 

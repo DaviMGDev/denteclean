@@ -2,43 +2,40 @@
 
 [Português (pt-BR)](README.pt-BR.md)
 
-A configurable, static clinic website built with HTML, CSS, and vanilla JavaScript. Clinic-facing copy, contact details, images, and accessibility text live in `site.config.json`; the HTML and JavaScript provide the reusable structure and behavior.
+A configurable, static dental clinic website built with HTML, CSS, and vanilla JavaScript — zero runtime dependencies. The starter content models a fictional clinic in **Feira de Santana, BA** (Kalilândia) following Brazilian dental advertising transparency (CFO/CRO-BA) and LGPD guidance, including an interactive illustrative location map, accessible native `<dialog>` modals, and a demo form with WhatsApp handoff.
 
 [![DenteClean homepage at desktop width](screenshots/preview.webp)](screenshots/desktop-full.webp)
 
-## Preview
+## Preview & Tests
 
 Requires Node.js 18 or newer. From this directory run:
 
 ```bash
 npm run preview
+npm test
 ```
 
-Open `http://127.0.0.1:4173`. The server exists only for preview; the website itself is static. Serve it over HTTP, because the page loads `site.config.json` with `fetch` — opening `index.html` from the filesystem will not render the configured content.
+Open `http://127.0.0.1:4173`. Serving over HTTP ensures `app.js` can fetch `site.config.json`; meanwhile, the full default HTML is rendered immediately for fast LCP and graceful fallback without JavaScript.
 
 Full-page captures: [desktop (1440 px)](screenshots/desktop-full.webp), [tablet (768 px)](screenshots/tablet-full.webp), and [mobile (390 px)](screenshots/mobile-full.webp).
 
 ## Customize
 
-Edit `site.config.json` directly, or run `npm run setup` for prompts covering clinic name, display phone, `tel:` phone, WhatsApp number, email, street address, and city. Setup keeps the current value when an answer is blank and does not touch the rest of the config (hours, social links, services, team, stats, page copy, and so on).
+Edit `site.config.json` directly, or run `npm run setup` to update clinic name, display phone, `tel:` phone, WhatsApp number, email, street address, and city.
 
-`site.config.json.example` is a starter copy. `clinic.name`, `clinic.phone`, `clinic.phoneLink`, `clinic.whatsapp`, `clinic.email`, `clinic.address`, and `clinic.city` are required; `clinic.hours`, `clinic.tagline`, and `clinic.social` are optional.
+`site.config.json.example` is kept identical to `site.config.json`. Replace **all fictional demo details** (address, phone, WhatsApp, email, team names, CRO-BA/EPAO registrations, and map coordinates) before publishing a real clinic website.
 
-The config contains clinic-facing content only:
+Key sections in `site.config.json`:
 
-- `copy` — static page text, mapped as original text snippet → replacement. Keys are matched after trimming and collapsing whitespace, and the literal "DenteClean" in rendered text is replaced with `clinic.name`.
-- `ui` — dialog titles and bodies, form feedback, and toast notices.
-- `attributeText` — alt text, placeholders, accessible labels, titles, and toast text, keyed by their original attribute value. Values may use `{name}` and `{phone}`.
-- `attributes` — selector-specific overrides for `alt`, `aria-label`, `placeholder`, `title`, and `data-toast`. Values may use `{name}`, `{phone}`, `{whatsapp}`, and `{email}`.
-- `images` — selector → local image path or URL.
-- `clinic`, `clinic.social`, `links` — identity and contact values, social destinations, and other links. `links` maps selectors to URLs, with `links.whatsapp` as a special key for the WhatsApp action; `{whatsapp}` may represent the configured number.
-- `services`, `team`, `stats` — repeatable lists that can be added, removed, or reordered. Services use `title`, `description`, `image`, `alt`, `badges`, and `dialog`; team entries use `name`, `role`, `description`, `image`, and `badges`; stats use `value` and `label`.
+- `clinic` — identity, contact details, hours, `registration` (EPAO & Technical Lead CRO), `demoNotice`, and `social` links.
+- `clinic.location` — neighborhood, reference note, parking note, coordinates, Google Maps URL, and interactive `landmarks` for the `#localizacao` schematic map.
+- `services`, `team`, `stats` — repeatable lists rendered safely via DOM APIs (preserving arrows and semantic markup).
+- `dialogs` — booking and legal modal copy (`privacy-dialog`, `terms-dialog`, `lgpd-dialog`, `a11y-dialog`).
+- `ui` — button labels, validation messages, toast notices, and demo confirmation strings.
+- `images` & `attributes` — selector-scoped overrides validated to match **exactly 1** DOM element (preventing accidental overwrites across multiple elements).
+- `copy` & `attributeText` — optional text/attribute replacement maps (empty by default).
 
-Page structure and appearance are defined in the HTML and CSS. Adding structural components requires code changes.
-
-The appointment form is a front-end demonstration only: it validates fields and shows simulated feedback, but sends nothing. Use the displayed phone or WhatsApp link to make real appointments.
-
-Invalid values are reported on the page, usually with the config path to fix. Email, `phoneLink`, and WhatsApp formats are checked; image sources must be a local path or URL other than `javascript:` or `data:`; and social and other external destinations must use HTTP or HTTPS. Contact actions and booking dialogs use the configured clinic details.
+The appointment form is front-end only: it validates required fields and email format accessibly (`aria-invalid`, `aria-describedby`, single polite live region), stores nothing, and generates a pre-filled WhatsApp link for real contact.
 
 ## Build
 
@@ -46,26 +43,26 @@ Invalid values are reported on the page, usually with the config path to fix. Em
 npm run build
 ```
 
-The self-contained static site is written to `dist/`. Serve that directory with any static web server, for example `npm run preview -- dist`. The port defaults to 4173; set `PORT` to change it.
+Validates `site.config.json` and writes the production static site to `dist/` (only active assets and `assets/images/`). Serve it locally with `npm run preview -- dist`. `assets/logo.svg` is kept in the repository as an optional brand lockup export.
 
 ## Project structure
 
 ```text
-index.html               Page structure
-style.css                Styling and responsive layout
-app.js                   Interactions and config rendering
-site.config.json         Clinic-specific content
-site.config.json.example Starter config
-scripts/                 Preview, build, and setup utilities
-assets/images/           Website images
-design/design.md         Design system documentation
-screenshots/             Full-page and hero captures
+index.html               Semantic HTML, SEO metadata, JSON-LD Dentist, SVG map & <dialog>
+style.css                Consolidated single-layer stylesheet and WCAG AA tokens
+app.js                   Config validation/rendering, map controls, dialog & accessible form
+site.config.json         Clinic-specific content (fictional Feira de Santana, BA starter)
+site.config.json.example Starter config copy (verified identical by tests)
+scripts/                 Preview server, validated build, setup CLI & Node test suite
+assets/images/           Optimized unbranded WebP photography
+assets/favicon.svg       Arch brand favicon
+assets/logo.svg          Optional standalone brand lockup export
+design/design.md         Design system documentation (v1.1)
+screenshots/             Desktop, tablet, mobile and hero captures
 PRODUCT.md               Product context
 README.pt-BR.md          Portuguese README
 LICENSE                  MIT license
 ```
-
-There is no automated test suite configured. For visual verification, preview at desktop and mobile widths and check navigation, dialogs, contact links, and form feedback.
 
 ## License
 
