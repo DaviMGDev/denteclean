@@ -32,13 +32,13 @@ typography:
 
 # DenteClean Design System (v1.1)
 
-This document matches the consolidated stylesheet in [`style.css`](../style.css) and the semantic structure in [`index.html`](../index.html).
+Styles and tokens live in [`style.css`](../style.css) and semantic structure in [`index.html`](../index.html).
 
 ## 1. Visual Identity
 
 - **Palette:** Enamel near-white (`--paper: #F7F9F8`, `--surface: #FFFFFF`, `--surface-muted: #EDF1EF`), green-black ink (`--primary: #14251F`), and deep surgical green (`--accent: #0E6B52` on light surfaces; `--accent-soft: #7FBFA8` on dark ink panels).
 - **Signature motif:** A single rounded half-arch used consistently in the logo mark (`assets/favicon.svg`), eyebrow labels, hero image frame, service cards, and stats banner.
-- **Depth:** Tonal surface alternation and `1px` hairlines (`--border`). The only drop shadow on the page is the subtle sticky-header hairline and hover feedback on map pins.
+- **Depth:** Tonal surface alternation and `1px` hairlines (`--border`). The only drop shadow on the page is the subtle sticky-header hairline, toast elevation, and hover feedback on map pins.
 - **Texture:** Subtle fixed paper-grain SVG overlay (`opacity: 0.03`) painted on `--z-base` beneath chrome and top-layer `<dialog>`.
 
 ## 2. Typography
@@ -62,8 +62,8 @@ This document matches the consolidated stylesheet in [`style.css`](../style.css)
 
 - **Native `<dialog>` (`#clinic-dialog`):** Uses `showModal()`, `closedby="any"` (plus JS bounding-box fallback for Safari), `overscroll-behavior: contain` on both `dialog:modal` and `dialog::backdrop`, automatic focus trapping, Escape handling, and focus restoration to the triggering button.
 - **Interactive Location Map (`#localizacao`):** Custom schematic SVG map (viewBox `800×480`) depicting the fictional address in Kalilândia, Feira de Santana (BA). Includes `44×44px` zoom controls (`90%–170%`), reset control, clickable SVG pins and synced landmark buttons (`aria-pressed`), live detail panel (`aria-live="polite"`), address copy button, and external Google Maps link.
-- **Form (`#appointment-form`):** Transparent demo disclaimer banner (`.form-note`), `aria-invalid="false|true"` synchronized on interaction/submit, dynamic `aria-describedby` linking only while invalid, single polite announcer (`#form-announcer`), and honest post-validation panel with pre-filled WhatsApp handoff.
-- **Toast stack (`.toast-container`):** Fixed above the WhatsApp floating button (`bottom: calc(var(--space-lg) + 76px)`) on desktop and full-width above the button on mobile so notifications never obscure the primary contact action.
+- **Form (`#appointment-form`):** Transparent demo disclaimer banner (`.form-note`), `aria-invalid="false|true"` synchronized on interaction/submit, dynamic `aria-describedby` linking only while invalid, single polite announcer (`#form-announcer`), and post-validation panel with pre-filled WhatsApp handoff.
+- **Toast stack (`.toast-container`):** Fixed top-center below the navbar (`top: 84px` desktop, `top: 76px` full-width mobile) so notifications never cover map actions, form buttons, or the floating WhatsApp link.
 - **Badges (`.badge-list` / `.badge`):** Tonal inline tags wrapped with CSS `gap` (no pseudo-element separator dots that dangle on line wrap).
 
 ## 5. Photography & Assets
@@ -82,4 +82,4 @@ This document matches the consolidated stylesheet in [`style.css`](../style.css)
 
 - **Desktop (`> 960px`):** 3-column services grid, alternating horizontal team cards, 2-column map + landmarks layout, 2-column contact layout, 3-column footer.
 - **Tablet (`601px–960px`):** 2-column services grid with the odd final card spanning full width centered (preventing orphan cards); stacked map, about, and contact sections; team cards stack vertically at `<= 820px`.
-- **Mobile (`<= 600px`):** Single-column action-first hero (copy and CTA above the fold before the image), accessible full-screen drawer menu, full-width buttons and map actions, non-overlapping toast bar above WhatsApp.
+- **Mobile (`<= 600px`):** Single-column action-first hero (copy and CTA above the fold before the image), accessible full-screen drawer menu, full-width buttons and map actions, top-positioned toast bar, and extra bottom footer clearance for the WhatsApp floating button.

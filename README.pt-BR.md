@@ -2,7 +2,7 @@
 
 [English](README.md)
 
-Site institucional estático e configurável para clínicas odontológicas, construído com HTML, CSS e JavaScript puro — sem dependências de runtime. O conteúdo inicial modela uma clínica fictícia em **Feira de Santana, BA** (bairro Kalilândia), alinhado a boas práticas de ética e transparência (CFO/CRO-BA) e LGPD, com mapa ilustrativo interativo, modais nativos `<dialog>` acessíveis e formulário demonstrativo com encaminhamento para WhatsApp.
+Site institucional estático e configurável para clínicas odontológicas, construído com HTML, CSS e JavaScript puro, sem dependências de runtime. O conteúdo inicial modela uma clínica fictícia em **Feira de Santana, BA** (bairro Kalilândia), seguindo orientações de ética e transparência (CFO/CRO-BA) e LGPD, com mapa ilustrativo interativo, modais nativos `<dialog>` acessíveis e formulário demonstrativo com encaminhamento para WhatsApp.
 
 [![Página inicial da DenteClean em largura desktop](screenshots/preview.webp)](screenshots/desktop-full.webp)
 
@@ -27,13 +27,13 @@ Edite `site.config.json` diretamente ou execute `npm run setup` para atualizar n
 
 Principais seções de `site.config.json`:
 
-- `clinic` — identidade, contatos, horários, `registration` (EPAO e Responsável Técnico CRO), `demoNotice` e redes sociais.
-- `clinic.location` — bairro, ponto de referência, estacionamento, coordenadas, link do Google Maps e `landmarks` interativos do mapa esquemático (`#localizacao`).
-- `services`, `team`, `stats` — listas dinâmicas renderizadas via APIs seguras do DOM.
-- `dialogs` — textos do diálogo de agendamento e modais legais (`privacy-dialog`, `terms-dialog`, `lgpd-dialog`, `a11y-dialog`).
-- `ui` — rótulos de botões, mensagens de validação, toasts e texto de confirmação do modo demonstração.
-- `images` e `attributes` — substituições por seletor validadas para corresponder a **exatamente 1** elemento do DOM (evitando sobrescritas acidentais).
-- `copy` e `attributeText` — mapas opcionais de substituição de textos/atributos (vazios por padrão).
+- `clinic`: identidade, contatos, horários, `registration` (EPAO e Responsável Técnico CRO), `demoNotice` e redes sociais.
+- `clinic.location`: bairro, ponto de referência, estacionamento, coordenadas, link do Google Maps e `landmarks` interativos do mapa esquemático (`#localizacao`).
+- `services`, `team`, `stats`: listas dinâmicas renderizadas via APIs seguras do DOM.
+- `dialogs`: textos do diálogo de agendamento e modais legais (`privacy-dialog`, `terms-dialog`, `lgpd-dialog`, `a11y-dialog`).
+- `ui`: rótulos de botões, mensagens de validação, toasts e texto de confirmação do modo demonstração.
+- `images` e `attributes`: substituições por seletor validadas para corresponder a **exatamente 1** elemento do DOM (evitando sobrescritas acidentais).
+- `copy` e `attributeText`: mapas opcionais de substituição de textos/atributos (vazios por padrão).
 
 O formulário de contato é apenas front-end: valida os campos de forma acessível (`aria-invalid`, `aria-describedby` e live region única), não envia nem armazena dados e gera um link pronto para envio real pelo WhatsApp.
 
@@ -49,7 +49,7 @@ Valida `site.config.json` e gera o site estático em `dist/` (somente arquivos e
 
 ```text
 index.html               HTML semântico, SEO, JSON-LD Dentist, mapa SVG e <dialog>
-style.css                Folha de estilos consolidada em camada única e tokens WCAG AA
+style.css                Estilos principais e tokens WCAG AA
 app.js                   Validação/renderização do config, mapa, dialog e form acessível
 site.config.json         Conteúdo da clínica (modelo fictício Feira de Santana, BA)
 site.config.json.example Cópia inicial do config (verificada nos testes)

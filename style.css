@@ -1,7 +1,6 @@
 /* ============================================================
    DenteClean Design Tokens
    Enamel near-white + green-black ink + deep surgical green accent.
-   Single consolidated stylesheet (replaces previous append-only layers).
    ============================================================ */
 :root {
   /* Ink ramp */
@@ -20,7 +19,7 @@
 
   /* Lines */
   --border: #D7DEDA;
-  --border-strong: #6D7B75; /* ≥ 4.2:1 on white (meets WCAG 1.4.11 comfortably) */
+  --border-strong: #6D7B75; /* ≥ 4.2:1 on white (WCAG 1.4.11) */
 
   /* Accent */
   --accent: #0E6B52;
@@ -75,9 +74,7 @@
   --transition-base: 280ms ease;
 }
 
-/* ============================================================
-   Reset & Base (Native Document Scroll)
-   ============================================================ */
+/* Reset & Base (Native Document Scroll) */
 *, *::before, *::after {
   box-sizing: border-box;
   margin: 0;
@@ -168,9 +165,7 @@ img {
   top: var(--space-md);
 }
 
-/* ============================================================
-   Typography Helpers
-   ============================================================ */
+/* Typography Helpers */
 .display-md {
   font-family: var(--font-display);
   font-size: clamp(1.75rem, 3vw, 2.35rem);
@@ -227,9 +222,7 @@ img {
   color: var(--secondary);
 }
 
-/* ============================================================
-   Buttons, Links, Badges & Dividers
-   ============================================================ */
+/* Buttons, Links, Badges & Dividers */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -365,9 +358,7 @@ img {
   border: none;
 }
 
-/* ============================================================
-   Navbar (Fixed, transparent -> solid on scroll)
-   ============================================================ */
+/* Navbar (Fixed, transparent -> solid on scroll) */
 .navbar {
   position: fixed;
   top: 0;
@@ -477,9 +468,7 @@ img {
   transform: translateY(-7px) rotate(-45deg);
 }
 
-/* ============================================================
-   Section Rhythm
-   ============================================================ */
+/* Section Rhythm */
 main section {
   scroll-margin-top: 84px;
 }
@@ -493,9 +482,7 @@ main section {
   background-color: var(--surface-muted);
 }
 
-/* ============================================================
-   Hero Section
-   ============================================================ */
+/* Hero Section */
 .hero {
   background-color: var(--paper);
   padding: 120px 0 72px;
@@ -614,9 +601,7 @@ main section {
   margin-top: 4px;
 }
 
-/* ============================================================
-   Services Section
-   ============================================================ */
+/* Services Section */
 .services-intro {
   text-align: center;
   max-width: 680px;
@@ -678,9 +663,7 @@ main section {
   margin-top: auto;
 }
 
-/* ============================================================
-   About Section
-   ============================================================ */
+/* About Section */
 .about-section {
   display: grid;
   grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
@@ -769,9 +752,7 @@ main section {
   color: var(--secondary);
 }
 
-/* ============================================================
-   Team Section
-   ============================================================ */
+/* Team Section */
 .team-intro {
   text-align: center;
   max-width: 620px;
@@ -879,9 +860,7 @@ main section {
   margin-top: 4px;
 }
 
-/* ============================================================
-   Interactive Location Map Section
-   ============================================================ */
+/* Interactive Location Map Section */
 .location-header {
   display: flex;
   flex-wrap: wrap;
@@ -1128,9 +1107,7 @@ main section {
   gap: 12px;
 }
 
-/* ============================================================
-   Contact Section & Form
-   ============================================================ */
+/* Contact Section & Form */
 .contact-section {
   display: grid;
   grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
@@ -1387,9 +1364,7 @@ main section {
   margin-top: 12px;
 }
 
-/* ============================================================
-   Footer (Root contentinfo landmark)
-   ============================================================ */
+/* Footer (Root contentinfo landmark) */
 .footer {
   background-color: var(--primary);
   color: var(--on-primary);
@@ -1492,9 +1467,7 @@ main section {
   color: color-mix(in oklab, var(--on-primary) 72%, transparent);
 }
 
-/* ============================================================
-   Native <dialog> Modal
-   ============================================================ */
+/* Native <dialog> Modal */
 dialog.modal {
   margin: auto;
   max-width: min(92vw, 520px);
@@ -1569,9 +1542,7 @@ dialog.modal::backdrop {
   gap: 12px;
 }
 
-/* ============================================================
-   Floating WhatsApp & Non-Overlapping Toast Stack
-   ============================================================ */
+/* Floating WhatsApp & Non-Overlapping Toast Stack */
 .whatsapp-float {
   position: fixed;
   bottom: var(--space-lg);
@@ -1637,9 +1608,7 @@ dialog.modal::backdrop {
   transform: translateY(0);
 }
 
-/* ============================================================
-   Scroll Reveals
-   ============================================================ */
+/* Scroll Reveals */
 .reveal {
   opacity: 0;
   transform: translateY(20px);
@@ -1651,9 +1620,7 @@ dialog.modal::backdrop {
   transform: translateY(0);
 }
 
-/* ============================================================
-   Responsive — Tablet (<= 960px)
-   ============================================================ */
+/* Tablet (<= 960px) */
 @media (max-width: 960px) {
   .services-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1756,9 +1723,7 @@ dialog.modal::backdrop {
   }
 }
 
-/* ============================================================
-   Responsive — Mobile (<= 600px)
-   ============================================================ */
+/* Mobile (<= 600px) */
 @media (max-width: 600px) {
   .hero {
     padding: 88px 0 36px;
@@ -1936,9 +1901,7 @@ dialog.modal::backdrop {
   }
 }
 
-/* ============================================================
-   Reduced Motion
-   ============================================================ */
+/* Reduced Motion */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

@@ -6,11 +6,11 @@
     "phoneLink": "+5575990000142",
     "whatsapp": "5575990000142",
     "email": "contato@denteclean.com.br",
-    "address": "Rua das Acácias, 240, Sala 204 — Kalilândia",
-    "city": "Feira de Santana, BA — CEP 44001-000",
+    "address": "Rua das Acácias, 240, Sala 204, Kalilândia",
+    "city": "Feira de Santana, BA · CEP 44001-000",
     "hours": "Seg–Sex: 8h às 18h\nSábado: 8h às 12h",
     "registration": "CRO-BA EPAO 1.234 · Responsável Técnica: Dra. Helena Cerqueira (CRO-BA 14.820)",
-    "demoNotice": "Endereço, registros CRO-BA e contatos exibidos são fictícios (modelo demonstrativo). Substitua pelos dados reais da clínica em site.config.json.",
+    "demoNotice": "Dados fictícios para demonstração. Substitua pelas informações reais da clínica antes de publicar.",
     "location": {
       "neighborhood": "Kalilândia",
       "reference": "Próximo à Av. Getúlio Vargas e à Av. Maria Quitéria (ponto ilustrativo)",
@@ -24,7 +24,7 @@
           "label": "Clínica DenteClean",
           "category": "Clínica",
           "distance": "Ponto principal",
-          "detail": "Endereço fictício: Rua das Acácias, 240, Sala 204 — Kalilândia. Recepção climatizada com acesso térreo."
+          "detail": "Endereço fictício: Rua das Acácias, 240, Sala 204, Kalilândia. Recepção climatizada com acesso térreo."
         },
         {
           "id": "getulio",
@@ -56,8 +56,8 @@
   },
   "services": [
     {
-      "title": "Profilaxia e Limpeza",
-      "description": "Remoção cuidadosa de placa bacteriana e tártaro com ultrassom e jato de bicarbonato, acompanhada de orientação preventiva individualizada para manter gengivas e dentes saudáveis.",
+      "title": "Profilaxia e limpeza",
+      "description": "Remoção cuidadosa de placa bacteriana e tártaro com ultrassom e jato de bicarbonato, com orientação de higiene bucal para o seu dia a dia.",
       "image": "assets/images/service-cleaning.webp",
       "alt": "Dentista conversando com paciente sentada na cadeira odontológica antes da profilaxia",
       "badges": [
@@ -68,7 +68,7 @@
       "dialog": "A profilaxia clínica inclui remoção de placa e tártaro, polimento coronário e orientação de escovação adequada ao seu caso. Recomenda-se consultar periodicidade com o cirurgião-dentista. Para saber sobre convênios aceitos e formas de pagamento, fale conosco pelo WhatsApp."
     },
     {
-      "title": "Clareamento Dental",
+      "title": "Clareamento dental",
       "description": "Protocolo em consultório ou supervisionado para casa, definido após avaliação clínica da saúde do esmalte e gengivas, utilizando agente dessensibilizante para maior conforto.",
       "image": "assets/images/service-whitening.webp",
       "alt": "Dentista comparando escala de cor dental junto a paciente sorrindo de forma natural",
@@ -80,8 +80,8 @@
       "dialog": "Os resultados do clareamento variam conforme a tonalidade inicial, o tipo de pigmentação e os cuidados de manutenção de cada paciente. Antes de iniciar, o cirurgião-dentista avalia restaurações, sensibilidade e saúde gengival para indicar o protocolo mais seguro."
     },
     {
-      "title": "Implantes Dentários",
-      "description": "Reabilitação oral com implantes de titânio e planejamento digital por tomografia 3D, visando restaurar função mastigatória e estética natural com acompanhamento pós-operatório.",
+      "title": "Implantes dentários",
+      "description": "Reabilitação oral com implantes de titânio e planejamento por tomografia 3D para recuperar a mastigação e a estética, com acompanhamento após a cirurgia.",
       "image": "assets/images/service-implants.webp",
       "alt": "Dentista explicando planejamento de implante com modelo odontológico e radiografia em tablet",
       "badges": [
@@ -96,7 +96,7 @@
     {
       "name": "Dra. Helena Cerqueira",
       "role": "Cirurgiã-Dentista · Fundadora e Responsável Técnica",
-      "description": "Graduada em Odontologia pela Universidade Estadual de Feira de Santana (UEFS) e especialista em Dentística Restauradora e Estética pela UFBA. Com mais de 12 anos de prática clínica, dedica-se ao cuidado conservador, escuta atenta e planejamento individualizado.",
+      "description": "Graduada em Odontologia pela Universidade Estadual de Feira de Santana (UEFS) e especialista em Dentística Restauradora e Estética pela UFBA. Com mais de 12 anos de prática clínica, atua há mais de 12 anos com odontologia restauradora conservadora e planos explicados ao paciente.",
       "image": "assets/images/team-helena.webp",
       "alt": "Retrato da Dra. Helena Cerqueira em consultório odontológico claro",
       "badges": [
@@ -126,7 +126,7 @@
       "badges": [
         "CRO-BA TSB 2.410",
         "Prevenção e profilaxia",
-        "Atendimento acolhedor"
+        "Apoio a pacientes ansiosos"
       ]
     }
   ],
@@ -141,7 +141,7 @@
     },
     {
       "value": "ANVISA",
-      "label": "Biossegurança rigorosa"
+      "label": "Normas da ANVISA"
     },
     {
       "value": "Seg–Sáb",
@@ -158,7 +158,7 @@
   },
   "dialogs": {
     "booking-dialog": {
-      "title": "Agende sua Consulta",
+      "title": "Agende sua consulta",
       "body": "Escolha o canal mais prático para solicitar horário em Feira de Santana: ligue para {phone}, chame no WhatsApp ou preencha a demonstração de contato abaixo.\n\nO agendamento é confirmado diretamente pela recepção conforme disponibilidade clínica.",
       "primaryText": "Ir para Contato",
       "primaryAction": "scroll-to-contact"
@@ -177,7 +177,7 @@
     },
     "a11y-dialog": {
       "title": "Declaração de Acessibilidade",
-      "body": "Este site foi estruturado seguindo diretrizes WCAG 2.1 nível AA: HTML semântico com landmarks principais, navegação integral por teclado, diálogos nativos (<dialog>) com contenção de foco, contraste adequado em textos e controles, respeito à preferência prefers-reduced-motion e alvos de toque confortáveis em telas móveis.\n\nEncontrou alguma barreira de acesso? Escreva para {email} para priorizarmos a correção."
+      "body": "Este site foi estruturado seguindo diretrizes WCAG 2.1 nível AA: HTML semântico, navegação por teclado, janelas acessíveis com foco controlado, bom contraste, respeito à preferência de movimento reduzido do seu aparelho e botões fáceis de tocar no celular.\n\nEncontrou alguma barreira de acesso? Escreva para {email} para priorizarmos a correção."
     }
   },
   "ui": {
@@ -188,11 +188,11 @@
     "formNameRequired": "Informe seu nome completo para continuar.",
     "formEmailRequired": "Informe um endereço de e-mail válido (ex.: nome@dominio.com.br).",
     "sending": "Validando...",
-    "send": "Testar Envio de Mensagem",
-    "successTitle": "Pré-visualização concluída (modo demonstração)",
-    "successBody": "Este formulário é estático e não enviou seus dados a nenhum servidor. Para falar com a clínica fictícia de exemplo, abra a mensagem pronta no WhatsApp abaixo.",
+    "send": "Preparar mensagem no WhatsApp",
+    "successTitle": "Mensagem pronta",
+    "successBody": "Este site não envia nem salva seus dados. Clique abaixo para abrir o texto no WhatsApp.",
     "successWhatsappBtn": "Abrir mensagem no WhatsApp",
-    "toastFormReady": "Formulário validado! Use o botão do WhatsApp para envio real.",
+    "toastFormReady": "Mensagem pronta. Abra o WhatsApp para enviar.",
     "toastAddressCopied": "Endereço copiado para a área de transferência.",
     "toastCopyFallback": "Não foi possível copiar automaticamente. Selecione o endereço exibido.",
     "whatsappLinkLabel": "WhatsApp"

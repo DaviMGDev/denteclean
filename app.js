@@ -38,7 +38,7 @@
   function ui(key) {
     const defaults = {
       close: 'Fechar',
-      send: 'Testar Envio de Mensagem',
+      send: 'Preparar mensagem no WhatsApp',
       sending: 'Validando...',
       serviceMore: 'Saiba mais sobre {title}',
       menuOpen: 'Abrir menu',
@@ -258,7 +258,7 @@
       if (mapsLink && clinic.location.mapsUrl) mapsLink.href = clinic.location.mapsUrl;
     }
 
-    // Services cards (preserving the arrow span!)
+    // Service cards (keep the arrow span)
     const servicesGrid = document.querySelector('.services-grid');
     if (servicesGrid) {
       const template = servicesGrid.querySelector('.service-card').cloneNode(true);
@@ -371,7 +371,7 @@
     }
   }
 
-  // ---- Navbar scroll state & mobile drawer ----
+  // Navbar scroll state & mobile drawer
   const navbar = document.getElementById('navbar');
   const navbarToggle = document.getElementById('navbar-toggle');
   const navbarLinks = document.getElementById('navbar-links');
@@ -412,7 +412,7 @@
     });
   });
 
-  // ---- Native <dialog> Store & Controller ----
+  // Native <dialog> Store & Controller
   const dialogEl = document.getElementById('clinic-dialog');
   const modalTitle = document.getElementById('modal-title');
   const modalBody = document.getElementById('modal-body');
@@ -492,7 +492,7 @@
 
   modalCloseBtn.addEventListener('click', () => dialogEl.close());
 
-  // Restore focus reliably when dialog closes
+  // Restore focus when dialog closes
   dialogEl.addEventListener('close', () => {
     if (lastTrigger && typeof lastTrigger.focus === 'function') {
       lastTrigger.focus();
@@ -500,7 +500,7 @@
     }
   });
 
-  // Mandatory fallback for browsers without native <dialog closedby="any">
+  // Fallback for browsers without closedby="any"
   if (!('closedBy' in HTMLDialogElement.prototype)) {
     dialogEl.addEventListener('click', event => {
       if (event.target !== dialogEl) return;
@@ -515,7 +515,7 @@
     });
   }
 
-  // ---- Toast Notifications ----
+  // Toast Notifications
   const toastContainer = document.getElementById('toast-container');
 
   function showToast(message) {
@@ -532,7 +532,7 @@
     }, 3200);
   }
 
-  // ---- Interactive Location Map ----
+  // Interactive Location Map
   const mapViewport = document.getElementById('map-viewport-group');
   const zoomReadout = document.getElementById('map-zoom-readout');
   const zoomInBtn = document.getElementById('map-zoom-in');
@@ -605,7 +605,7 @@
     });
   }
 
-  // ---- Accessible Form Validation (ARIA synchronized) ----
+  // Accessible Form Validation (ARIA synchronized)
   const form = document.getElementById('appointment-form');
   const submitBtn = document.getElementById('form-submit-btn');
   const announcer = document.getElementById('form-announcer');
@@ -711,7 +711,7 @@
     }, 350);
   });
 
-  // ---- Scroll Reveal (IntersectionObserver) ----
+  // Scroll Reveal (IntersectionObserver)
   const revealEls = document.querySelectorAll('.reveal');
   if (prefersReducedMotion || !('IntersectionObserver' in window)) {
     revealEls.forEach(el => el.classList.add('visible'));
