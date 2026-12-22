@@ -96,7 +96,7 @@
     {
       "name": "Dra. Helena Cerqueira",
       "role": "Cirurgiã-Dentista · Fundadora e Responsável Técnica",
-      "description": "Graduada em Odontologia pela Universidade Estadual de Feira de Santana (UEFS) e especialista em Dentística Restauradora e Estética pela UFBA. Com mais de 12 anos de prática clínica, atua há mais de 12 anos com odontologia restauradora conservadora e planos explicados ao paciente.",
+      "description": "Graduada em Odontologia pela Universidade Estadual de Feira de Santana (UEFS) e especialista em Dentística Restauradora e Estética pela UFBA. Tem mais de 12 anos de prática em odontologia restauradora conservadora e revisa cada etapa do plano com o paciente.",
       "image": "assets/images/team-helena.webp",
       "alt": "Retrato da Dra. Helena Cerqueira em consultório odontológico claro",
       "badges": [
@@ -173,7 +173,7 @@
     },
     "lgpd-dialog": {
       "title": "Conformidade com LGPD",
-      "body": "Em alinhamento à Lei Geral de Proteção de Dados (Lei nº 13.709/2018), qualquer dado pessoal eventualmente compartilhado em canais oficiais de atendimento (WhatsApp, telefone ou e-mail) é tratado com base legal para procedimentos preliminares de agendamento e tutela da saúde.\n\nTitulares podem solicitar confirmação, correção ou eliminação de dados pelo e-mail {email}."
+      "body": "De acordo com a Lei Geral de Proteção de Dados (Lei nº 13.709/2018), qualquer dado pessoal eventualmente compartilhado em canais oficiais de atendimento (WhatsApp, telefone ou e-mail) é tratado com base legal para procedimentos preliminares de agendamento e tutela da saúde.\n\nTitulares podem solicitar confirmação, correção ou eliminação de dados pelo e-mail {email}."
     },
     "a11y-dialog": {
       "title": "Declaração de Acessibilidade",
