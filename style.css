@@ -376,8 +376,8 @@ img {
   z-index: var(--z-overlay);
   padding: var(--space-md) 0;
   background-color: transparent;
-  transition: background-color var(--transition-base),
-              box-shadow var(--transition-base),
+  transition: background-color 0.12s ease,
+              box-shadow 0.12s ease,
               padding var(--transition-base);
 }
 
@@ -1599,17 +1599,20 @@ dialog.modal::backdrop {
   height: 30px;
 }
 
-/* Positioned cleanly above the WhatsApp floating button */
+/* Positioned top-center below navbar to avoid overlapping action buttons or WhatsApp FAB */
 .toast-container {
   position: fixed;
-  bottom: calc(var(--space-lg) + 76px);
-  right: var(--space-lg);
+  top: 84px;
+  left: 50%;
+  transform: translateX(-50%);
   z-index: var(--z-notification);
   display: flex;
   flex-direction: column;
-  align-items: flex-end;
+  align-items: center;
   gap: var(--space-sm);
   pointer-events: none;
+  width: max-content;
+  max-width: calc(100vw - 32px);
 }
 
 .toast {
@@ -1620,11 +1623,13 @@ dialog.modal::backdrop {
   padding: 12px 18px;
   border-radius: var(--radius-md);
   border: 1px solid color-mix(in oklab, var(--on-primary) 16%, transparent);
+  box-shadow: 0 8px 24px rgba(20, 37, 31, 0.22);
   pointer-events: auto;
   opacity: 0;
-  transform: translateY(8px);
+  transform: translateY(-8px);
   transition: opacity var(--transition-base), transform var(--transition-base);
-  max-width: 340px;
+  max-width: 400px;
+  text-align: center;
 }
 
 .toast.show {
@@ -1882,6 +1887,10 @@ dialog.modal::backdrop {
     padding: var(--space-lg);
   }
 
+  .footer {
+    padding-bottom: calc(var(--space-2xl) + 56px);
+  }
+
   .footer-grid {
     grid-template-columns: 1fr;
     gap: var(--space-lg);
@@ -1912,9 +1921,12 @@ dialog.modal::backdrop {
   }
 
   .toast-container {
-    bottom: calc(var(--space-md) + 68px);
+    top: 76px;
     left: var(--space-md);
     right: var(--space-md);
+    transform: none;
+    width: auto;
+    max-width: none;
     align-items: stretch;
   }
 
